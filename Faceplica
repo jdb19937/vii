@@ -1,25 +1,21 @@
 # Faceplica — aedificatio vii
-#
-# Usus:
-#   face            — aedifica vii
-#   face purga      — dele omnia aedificata
 
-CC      ?= cc
-CFLAGS  ?= -Wall -Wextra -pedantic -std=c99 -O2
+PREFIX = /opt/apotheca
 
 omnia: vii
 
-vii: vii.c vii.h
-	$(CC) $(CFLAGS) -o $@ vii.c
+vii: vii.o 
+	ldi -o $@ $^
 
-PREFIX = /opt/apotheca
+%.o: %.c vii.h
+	ccc -o $@ $<
 
 colloca: omnia
 	install -d $(PREFIX)/bin
 	install -m 755 vii $(PREFIX)/bin/
 
 purga:
-	rm -f vii
+	rm -f vii vii.o
 
 linte:
 	insinulint -c vii.c vii.h
